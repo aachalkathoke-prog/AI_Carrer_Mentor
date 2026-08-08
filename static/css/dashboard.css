@@ -1,0 +1,53 @@
+.app-shell { display:flex; min-height:100vh; }
+.sidebar { width:260px; background:var(--navy-900); color:white; padding:26px 18px; }
+.side-nav { display:flex; flex-direction:column; gap:8px; }
+.nav-item { color:rgba(255,255,255,0.75); padding:12px 14px; border-radius:12px; }
+.nav-item.active { background: rgba(255,255,255,0.08); color:white; }
+.main-panel { flex:1; padding:28px 34px 72px; }
+.page-header { margin-bottom:20px; }
+.eyebrow { display:inline-block; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-600); font-weight:700; }
+.panel-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:0 12px 34px rgba(15,23,42,0.04); }
+.highlight-card { margin-top:16px; }
+.career-promote { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.career-title { font-size:2rem; font-weight:800; letter-spacing:-0.04em; }
+.match-line { color:var(--muted); font-weight:600; }
+.info-blocks { margin-top:18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.info-box { background: rgba(247,249,255,0.8); border:1px solid var(--border); border-radius:16px; padding:18px; }
+.info-box h4 { margin:0 0 12px; }
+.info-box p { margin:0; color:var(--muted); line-height:1.7; }
+.guidance-grid { margin-top:22px; display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:18px; }
+.skill-badges { display:flex; flex-wrap:wrap; gap:8px; }
+.badge-soft { display:inline-flex; padding:8px 12px; border-radius:999px; background:rgba(37,99,235,0.08); color:var(--blue-600); font-weight:700; font-size:0.76rem; }
+.roadmap-summary { margin-top:16px; }
+.progress-topline { display:grid; gap:12px; }
+.progress-topline strong { font-size:2.5rem; letter-spacing:-0.05em; }
+.progress-topline span { color: var(--muted); }
+.summary-metrics { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--muted); margin-top:12px; }
+.timeline-list { display:grid; gap:18px; margin-top:20px; }
+.timeline-content { position:relative; }
+.timeline-item { display:grid; grid-template-columns:24px 1fr; gap:12px; }
+.timeline-marker { width:18px; height:18px; border-radius:50%; background: linear-gradient(135deg,var(--blue-600), var(--purple-600)); margin-top:18px; }
+.timeline-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.timeline-content h3 { margin:0; }
+.timeline-content p { margin:8px 0 0; color:var(--muted); }
+.roadmap-meta-row { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:0.82rem; margin-top:14px; }
+.status-badge { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:7px 10px; font-size:0.72rem; font-weight:700; }
+.status-badge.success { background: rgba(0,184,122,0.12); color: #0f925f; }
+.status-badge.warn { background: rgba(255,176,32,0.12); color: #a96500; }
+.course-grid-large, .jobs-grid-large { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:18px; }
+.course-card.large, .job-card.large { min-height: 220px; }
+.course-topline, .job-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.course-badge { display:inline-flex; padding:8px 10px; border-radius:999px; background: rgba(37,99,235,0.08); color:var(--blue-600); font-weight:700; }
+.course-card p, .job-card p { color:var(--muted); }
+.course-meta { margin:12px 0 16px; color:var(--muted); }
+.job-card ul { margin:12px 0; padding-left:18px; color:var(--muted); }
+.report-summary { margin-top:18px; }
+@media (max-width: 1024px) {
+  .guidance-grid, .course-grid-large, .jobs-grid-large { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+}
+@media (max-width: 720px) {
+  .main-panel { padding:20px 18px 120px; }
+  .info-blocks, .guidance-grid { grid-template-columns:1fr; }
+  .career-promote, .timeline-head { flex-direction:column; align-items:flex-start; }
+}

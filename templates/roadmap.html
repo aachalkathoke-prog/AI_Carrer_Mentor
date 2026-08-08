@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Roadmap | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item active" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Career readiness</span>
+        <h1>Your Personalized Learning Roadmap</h1>
+        <p>Follow this roadmap to close your skill gaps and become job-ready.</p>
+      </div>
+    </div>
+
+    <section class="panel-card roadmap-summary">
+      <div class="progress-topline">
+        <div>
+          <strong>64%</strong>
+          <span>Career Readiness</span>
+        </div>
+        <div class="progress-bar"><span style="width:64%"></span></div>
+      </div>
+      <div class="summary-metrics">
+        <span>Skills Completed: 8 / 12</span>
+        <span>Estimated time to job-ready: 3–4 months</span>
+      </div>
+    </section>
+
+    <section class="timeline-list">
+      {% for item in analysis.roadmap %}
+      <div class="timeline-item {% if item.status=='Completed' %}done{% elif item.status=='In Progress' %}active{% endif %}">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content panel-card">
+          <div class="timeline-head">
+            <div>
+              <span class="step-label">STEP {{ item.step }}</span>
+              <h3>{{ item.title }}</h3>
+            </div>
+            <span class="status-badge {% if item.status=='Completed' %}success{% elif item.status=='In Progress' %}warn{% endif %}">{{ item.status }}</span>
+          </div>
+          <div class="roadmap-meta-row">
+            <span>Difficulty: {{ item.difficulty }}</span>
+            <span>Estimated learning time: {{ item.time }}</span>
+          </div>
+          <p>Recommended resources: {{ item.resources|join(', ') }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

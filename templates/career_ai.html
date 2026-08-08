@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Career AI | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item active" href="{{ url_for('career_ai') }}">Career AI</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Career AI</span>
+        <h1>Career AI</h1>
+        <p>Your personal AI career advisor.</p>
+      </div>
+    </div>
+
+    <section class="panel-card">
+      <div class="assistant-prompt-list" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <button type="button" class="badge-soft prompt-chip" style="cursor:pointer; border:none; background:rgba(37,99,235,0.08); font-size:14px; font-weight:500;">💼 What career suits my skills?</button>
+        <button type="button" class="badge-soft prompt-chip" style="cursor:pointer; border:none; background:rgba(37,99,235,0.08); font-size:14px; font-weight:500;">📊 How can I improve my ATS score?</button>
+        <button type="button" class="badge-soft prompt-chip" style="cursor:pointer; border:none; background:rgba(37,99,235,0.08); font-size:14px; font-weight:500;">🧠 What skills should I learn next?</button>
+        <button type="button" class="badge-soft prompt-chip" style="cursor:pointer; border:none; background:rgba(37,99,235,0.08); font-size:14px; font-weight:500;">📝 Improve my resume summary.</button>
+      </div>
+
+      <div id="chat-messages" class="chat-window" style="background: #f7f9ff; border: 1px solid rgba(37,99,235,0.12); border-radius: 18px; padding: 18px; min-height: 260px; max-height: 400px; overflow-y: auto; display:flex; flex-direction:column; gap:14px;">
+        <div class="chat-bubble" style="align-self:flex-start; max-width: 80%; background: white; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); font-size:14px; line-height:1.5;">
+          Hello! I am your AI Career Mentor. Ask me anything about your resume, career recommendations, or learning path!
+        </div>
+      </div>
+
+      <form id="chat-form" style="display:flex; gap:12px; margin-top:16px;">
+        <input id="chat-input" type="text" placeholder="Type your career question here..." style="flex:1; padding:12px 16px; border:1px solid #cbd5e1; border-radius:12px; font-size:14px; outline:none;" required />
+        <button type="submit" class="btn btn-primary" style="padding:12px 24px; font-weight:600;">Send</button>
+      </form>
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        function appendMessage(text, isUser = false) {
+          const bubble = document.createElement('div');
+          bubble.className = 'chat-bubble' + (isUser ? ' right' : '');
+          bubble.style.cssText = isUser 
+            ? 'align-self:flex-end; max-width: 80%; background: linear-gradient(135deg, #2563eb, #7c3aed); color:white; padding: 14px 16px; border-radius: 16px; font-size:14px; line-height:1.5;'
+            : 'align-self:flex-start; max-width: 80%; background: white; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); font-size:14px; line-height:1.5; white-space:pre-wrap;';
+          bubble.textContent = text;
+          chatMessages.appendChild(bubble);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage(msgText) {
+          if (!msgText.trim()) return;
+          appendMessage(msgText, true);
+          chatInput.value = '';
+
+          try {
+            const res = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: msgText })
+            });
+            const data = await res.json();
+            appendMessage(data.response || 'Sorry, I am unable to process that right now.');
+          } catch (err) {
+            appendMessage('An error occurred. Please try again.');
+          }
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendMessage(chatInput.value);
+        });
+
+        document.querySelectorAll('.prompt-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            sendMessage(chip.textContent.replace(/^[^\s]+\s*/, ''));
+          });
+        });
+      });
+    </script>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

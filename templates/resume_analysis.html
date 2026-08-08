@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Analysis | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/resume.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell dashboard-layout">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item active" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel analysis-page">
+    {% if empty_state %}
+    <section class="empty-state-card">
+      <h1>Upload your resume to unlock your personalized career analysis.</h1>
+      <a class="btn btn-primary" href="{{ url_for('upload_resume') }}">UPLOAD RESUME</a>
+    </section>
+    {% else %}
+    <header class="page-header report-header">
+      <div>
+        <span class="eyebrow">Resume Analysis</span>
+        <h1>Resume Analysis</h1>
+      </div>
+      <div class="header-metadata">
+        <p>File name: {{ analysis.file_name }}</p>
+        <p>Analysis date: {{ analysis.analysis_date }}</p>
+      </div>
+    </header>
+
+    <section class="report-grid">
+      <article class="panel-card candidate-card">
+        <h3>Candidate Details</h3>
+        <div class="detail-row"><span>Name</span><strong>{{ analysis.result.full_name }}</strong></div>
+        <div class="detail-row"><span>Email</span><strong>{{ analysis.result.email }}</strong></div>
+        <div class="detail-row"><span>Phone</span><strong>{{ analysis.result.phone }}</strong></div>
+        <div class="detail-row"><span>Education</span><strong>{{ analysis.result.education }}</strong></div>
+        <div class="detail-row"><span>Experience</span><strong>{{ analysis.result.experience }}</strong></div>
+      </article>
+
+      <article class="panel-card ats-card">
+        <h3>ATS Score</h3>
+        <div class="score-showcase">
+          <div class="big-score">{{ analysis.ats_score }}%</div>
+          <div>
+            <span class="status-badge success">Good</span>
+            <p>Your resume has strong keyword coverage, but adding cloud and deep-learning skills could improve your score.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-head">
+        <h3>Skills Found</h3>
+      </div>
+      <div class="skill-badges">
+        {% for skill in analysis.result.skills %}
+        <span class="badge-soft">{{ skill|title }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3>Matched Skills</h3>
+      <div class="check-list">
+        {% for skill in analysis.matched %}
+        <div class="check-item">✓ {{ skill|title }}</div>
+        {% endfor %}
+      </div>
+      <p class="small-copy">These skills align with your selected career path.</p>
+    </section>
+
+    <section class="panel-card">
+      <h3>Missing Skills</h3>
+      <div class="missing-grid">
+        {% for skill in analysis.missing %}
+        <div class="missing-item">
+          <div class="label-row"><span>Skill: {{ skill|title }}</span><span class="warning-tag">⚠</span></div>
+          <p>Importance: High</p>
+          <p>Reason: {{ skill|title }} is commonly used for building and deploying AI-powered solutions.</p>
+          <button class="btn btn-secondary btn-small">START LEARNING</button>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card career-highlight">
+      <div class="section-head">
+        <h3>Recommended Career</h3>
+      </div>
+      <div class="career-promote">
+        <div>
+          <div class="career-title">🎯 {{ analysis.career.title }}</div>
+          <div class="match-line">Match: {{ analysis.career.match }}%</div>
+        </div>
+        <button class="btn btn-primary">VIEW CAREER PATH</button>
+      </div>
+      <p>{{ analysis.career.summary }}</p>
+      <div class="skill-badges">
+        {% for skill in analysis.career.supporting_skills %}
+        <span class="badge-soft">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-head">
+        <h3>Learning Roadmap</h3>
+      </div>
+      <div class="roadmap-list">
+        {% for item in analysis.roadmap %}
+        <div class="roadmap-item">
+          <div class="step-badge">STEP {{ item.step }}</div>
+          <div class="roadmap-copy">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.status }}</p>
+          </div>
+          <div class="roadmap-meta">
+            <span>{{ item.difficulty }}</span>
+            <span>{{ item.time }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3>Recommended Courses</h3>
+      <div class="course-grid">
+        {% for course in analysis.courses %}
+        <div class="course-card">
+          <h4>{{ course.title }}</h4>
+          <p>{{ course.level }}</p>
+          <small>Estimated: {{ course.time }}</small>
+          <button class="btn btn-secondary btn-small">START LEARNING</button>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3>How to Improve Your Resume</h3>
+      <div class="feedback-list">
+        {% for item in analysis.feedback %}
+        <div class="feedback-item">
+          <span class="priority-pill {{ item.priority.lower() }}">{{ item.priority }} PRIORITY</span>
+          <p>{{ item.title }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <h3>Recommended Job Roles</h3>
+      <div class="jobs-grid">
+        {% for job in analysis.jobs %}
+        <div class="job-card">
+          <h4>{{ job.title }}</h4>
+          <div class="match-line">{{ job.match }}% Match</div>
+          <ul>
+            {% for skill in job.skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel-card download-panel">
+      <a class="btn btn-primary" href="{{ url_for('download_report') }}">DOWNLOAD PDF</a>
+    </section>
+    {% endif %}
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

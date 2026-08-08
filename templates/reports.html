@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item active" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    {% if empty_state %}
+    <section class="empty-state-card">
+      <h1>Upload your resume to unlock your personalized career analysis.</h1>
+      <a class="btn btn-primary" href="{{ url_for('upload_resume') }}">UPLOAD RESUME</a>
+    </section>
+    {% else %}
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Reports</span>
+        <h1>Resume Analysis Report</h1>
+      </div>
+    </div>
+
+    <section class="panel-card report-summary">
+      <div class="summary-grid report-grid">
+        <div><span>Date</span><strong>{{ analysis.analysis_date }}</strong></div>
+        <div><span>ATS Score</span><strong>{{ analysis.ats_score }}%</strong></div>
+        <div><span>Career</span><strong>{{ analysis.career.title }}</strong></div>
+        <div><span>Skill Gap</span><strong>{{ analysis.missing|length }} missing skills</strong></div>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('download_report') }}">DOWNLOAD PDF</a>
+    </section>
+    {% endif %}
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

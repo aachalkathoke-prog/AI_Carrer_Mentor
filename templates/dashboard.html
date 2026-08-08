@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <a class="nav-item active" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <p class="intro-label">Good morning, {{ current_user.full_name if current_user else 'User' }} 👋</p>
+        <h1>Let's build your next career step.</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" aria-label="Notifications">🔔</button>
+        <div class="avatar-pill">AS</div>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-copy">
+        <h2>Your Career Journey Starts Here</h2>
+        <p>Upload your resume and let AI analyze your skills, ATS compatibility, career opportunities, and learning gaps.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ url_for('upload_resume') }}">📄 UPLOAD RESUME</a>
+          <a class="btn btn-secondary" href="{{ url_for('roadmap_page') }}">VIEW MY ROADMAP</a>
+        </div>
+      </div>
+      <div class="hero-graph">
+        <div class="mini-chart">
+          <div class="bar" style="height:42%"></div>
+          <div class="bar" style="height:58%"></div>
+          <div class="bar" style="height:68%"></div>
+          <div class="bar" style="height:77%"></div>
+          <div class="bar" style="height:84%"></div>
+          <div class="bar" style="height:92%"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="info-card status-card">
+        <div class="card-header">
+          <span class="card-label">Resume Status</span>
+          {% if snapshot.has_resume %}
+          <span class="status-badge success">Resume Analyzed ✓</span>
+          {% else %}
+          <span class="status-badge neutral">No resume yet</span>
+          {% endif %}
+        </div>
+        {% if snapshot.has_resume %}
+        <p class="muted">Last analyzed: {{ snapshot.last_analyzed }}</p>
+        <a class="btn btn-secondary btn-small" href="{{ url_for('upload_resume') }}">Analyze Again</a>
+        {% else %}
+        <p class="muted">No resume analyzed yet.</p>
+        <a class="btn btn-primary btn-small" href="{{ url_for('upload_resume') }}">Upload Resume</a>
+        {% endif %}
+      </article>
+
+      <article class="info-card metric-card">
+        <div class="metric-header"><span>ATS Score</span><strong>{{ snapshot.score or 78 }}%</strong></div>
+        <div class="progress-bar"><span style="width: {{ snapshot.score or 78 }}%"></span></div>
+        <small>Strong keyword coverage</small>
+      </article>
+
+      <article class="info-card metric-card">
+        <div class="metric-header"><span>Skills Found</span><strong>{{ snapshot.skills_found or 14 }}</strong></div>
+        <div class="mini-tag-list"><span>Python</span><span>SQL</span><span>ML</span></div>
+      </article>
+
+      <article class="info-card metric-card">
+        <div class="metric-header"><span>Missing Skills</span><strong>{{ snapshot.missing_skills or 6 }}</strong></div>
+        <div class="mini-tag-list warn"><span>TensorFlow</span><span>Docker</span></div>
+      </article>
+
+      <article class="info-card metric-card">
+        <div class="metric-header"><span>Career Match</span><strong>{{ snapshot.career_match or 92 }}%</strong></div>
+        <div class="progress-bar"><span style="width: {{ snapshot.career_match or 92 }}%"></span></div>
+        <small>Data Scientist fit</small>
+      </article>
+    </section>
+
+    <section class="two-column-layout">
+      <article class="panel-card full-height">
+        <div class="section-head">
+          <h3>ATS Compatibility</h3>
+          <span class="status-badge success">Good</span>
+        </div>
+        <div class="score-lockup">
+          <div class="score-ring">
+            <div class="ring-inner">
+              <strong>{{ snapshot.score or 78 }}%</strong>
+            </div>
+          </div>
+          <div class="score-copy">
+            <p>Your resume matches most keywords required for your target career.</p>
+            <ul>
+              <li><span>Keyword Match</span><strong>82%</strong></li>
+              <li><span>Formatting</span><strong>88%</strong></li>
+              <li><span>Skills</span><strong>76%</strong></li>
+              <li><span>Experience</span><strong>79%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card full-height">
+        <div class="section-head">
+          <h3>Your Skills</h3>
+          <div class="pill-group">
+            <span class="chip chosen">All</span>
+            <span class="chip">Technical</span>
+            <span class="chip">AI/ML</span>
+          </div>
+        </div>
+        <div class="skill-chips">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Machine Learning</span>
+          <span class="skill-chip">Pandas</span>
+          <span class="skill-chip">NumPy</span>
+          <span class="skill-chip">Flask</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">GitHub</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-head">
+        <h3>Your Skill Gap</h3>
+      </div>
+      <div class="skill-gap-grid">
+        <div class="gap-column good">
+          <h4>Skills You Have</h4>
+          <ul>
+            <li>Python ✓</li>
+            <li>SQL ✓</li>
+            <li>Pandas ✓</li>
+            <li>Git ✓</li>
+          </ul>
+        </div>
+        <div class="gap-column bad">
+          <h4>Skills You Need</h4>
+          <ul>
+            <li>
+              <div>
+                <strong>TensorFlow</strong>
+                <small>Importance: High</small>
+              </div>
+              <button>LEARN THIS SKILL</button>
+            </li>
+            <li>
+              <div>
+                <strong>Deep Learning</strong>
+                <small>Importance: High</small>
+              </div>
+              <button>LEARN THIS SKILL</button>
+            </li>
+            <li>
+              <div>
+                <strong>Docker</strong>
+                <small>Importance: Medium</small>
+              </div>
+              <button>LEARN THIS SKILL</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

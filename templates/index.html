@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Career Mentor | Analyze. Improve. Learn. Get Hired.{% endblock %}
+
+{% block body %}
+<div class="landing-shell">
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <header class="topbar landing-topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-secondary" href="{{ url_for('login') }}">Login</a>
+      <a class="btn btn-primary" href="{{ url_for('register') }}">Get started</a>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill pill-light">AI-powered career intelligence</span>
+        <h1>Turn your resume into a smarter career plan.</h1>
+        <p>
+          Analyze your resume, discover skill gaps, calculate ATS compatibility,
+          and get a personalized roadmap to the right career.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ url_for('register') }}">Create your profile</a>
+          <a class="btn btn-secondary" href="{{ url_for('login') }}">Already a member</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <strong>78%</strong>
+            <span>Avg ATS Score</span>
+          </div>
+          <div>
+            <strong>14+</strong>
+            <span>Skills detected</span>
+          </div>
+          <div>
+            <strong>92%</strong>
+            <span>Career match</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-panel">
+          <div class="panel-header">
+            <span class="dot red"></span>
+            <span class="dot orange"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="analytics-card">
+            <div class="mini-row">
+              <span>Career readiness</span>
+              <strong>64%</strong>
+            </div>
+            <div class="progress-bar"><span style="width:64%"></span></div>
+            <div class="mini-grid">
+              <div>
+                <label>ATS</label>
+                <strong>78%</strong>
+              </div>
+              <div>
+                <label>Skills</label>
+                <strong>14</strong>
+              </div>
+              <div>
+                <label>Career</label>
+                <strong>Data Scientist</strong>
+              </div>
+            </div>
+          </div>
+          <div class="badge-stack">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>ML</span>
+            <span>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="feature-grid three-up">
+      <article class="feature-card">
+        <div class="icon-box blue">AI</div>
+        <h3>Resume intelligence</h3>
+        <p>Get actionable details from your resume using AI-powered extraction and skill matching.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon-box purple">ATS</div>
+        <h3>ATS score</h3>
+        <p>Understand how your resume performs against the keywords and structure required by roles.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon-box green">Roadmap</div>
+        <h3>Learning roadmap</h3>
+        <p>Follow a clear path of next steps, priorities, and skills to close your career gaps.</p>
+      </article>
+    </section>
+
+    <section id="how-it-works" class="steps-block">
+      <div class="section-heading center">
+        <span class="eyebrow">How it works</span>
+        <h2>From profile to job-ready plan</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span>01</span>
+          <h4>Upload resume</h4>
+          <p>Share your PDF or DOCX resume in a few clicks.</p>
+        </div>
+        <div class="step-card">
+          <span>02</span>
+          <h4>Analyze strengths</h4>
+          <p>Discover skills, ATS performance, and where your profile is strongest.</p>
+        </div>
+        <div class="step-card">
+          <span>03</span>
+          <h4>Build roadmap</h4>
+          <p>Get tailored guidance, missing skills, job matches, and learning priorities.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

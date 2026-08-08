@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Career Guidance | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item active" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Career Guidance</span>
+        <h1>Recommended Career</h1>
+      </div>
+    </div>
+
+    <section class="panel-card highlight-card">
+      <div class="career-promote">
+        <div>
+          <div class="career-title">🎯 {{ analysis.career.title }}</div>
+          <div class="match-line">Career Match: {{ analysis.career.match }}%</div>
+        </div>
+      </div>
+      <div class="info-blocks">
+        <div class="info-box">
+          <h4>Why this career suits you</h4>
+          <p>{{ analysis.career.summary }}</p>
+        </div>
+        <div class="info-box">
+          <h4>Required skills</h4>
+          <div class="skill-badges">
+            {% for skill in analysis.career.supporting_skills %}
+            <span class="badge-soft">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guidance-grid">
+      <div class="info-box">
+        <h4>Average skill gap</h4>
+        <p>6 priority skills remain to become fully job-ready.</p>
+      </div>
+      <div class="info-box">
+        <h4>Recommended projects</h4>
+        <p>Predictive modeling, ETL pipeline, dashboard exploration.</p>
+      </div>
+      <div class="info-box">
+        <h4>Suggested certifications</h4>
+        <p>Google Data Analytics, AWS Cloud Practitioner, TensorFlow certificate.</p>
+      </div>
+      <div class="info-box">
+        <h4>Interview preparation</h4>
+        <p>Practice SQL, ML case interviews, and product analytics questions.</p>
+      </div>
+      <div class="info-box">
+        <h4>Portfolio suggestions</h4>
+        <p>Build GitHub projects with metrics, architecture, and deployment proof.</p>
+      </div>
+      <div class="info-box">
+        <h4>Career roadmap</h4>
+        <p>Complete the next four roadmap milestones and apply to junior roles.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

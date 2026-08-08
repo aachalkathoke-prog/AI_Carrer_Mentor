@@ -1,0 +1,53 @@
+.app-shell { display:flex; min-height:100vh; }
+.sidebar { width:260px; background:var(--navy-900); color:white; padding:26px 18px; }
+.side-nav { display:flex; flex-direction:column; gap:8px; }
+.nav-item { color:rgba(255,255,255,0.75); padding:12px 14px; border-radius:12px; }
+.nav-item.active { background: rgba(255,255,255,0.08); color:white; }
+.main-panel { flex:1; padding:28px 34px 72px; }
+.page-header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+.eyebrow { display:inline-block; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-600); font-weight:700; }
+.report-header { margin-bottom: 24px; }
+.header-metadata { color: var(--muted); font-size: 0.9rem; }
+.panel-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:0 12px 34px rgba(15,23,42,0.04); }
+.report-grid { display:grid; grid-template-columns: 0.9fr 1.1fr; gap:18px; }
+.detail-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(15,23,42,0.06); }
+.detail-row span { color: var(--muted); }
+.score-showcase { display:flex; align-items:center; gap:18px; }
+.big-score { font-size:3rem; font-weight:800; letter-spacing:-0.06em; }
+.skill-badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.badge-soft { display:inline-flex; padding:8px 12px; border-radius:999px; background:rgba(37,99,235,0.08); color:var(--blue-600); font-weight:700; font-size:0.76rem; }
+.check-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+.check-item { background:rgba(0,184,122,0.06); color:#0d7f58; padding:12px 14px; border-radius:12px; font-weight:700; }
+.missing-grid, .course-grid, .jobs-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:18px; margin-top:14px; }
+.missing-item, .course-card, .job-card { background: rgba(247,249,255,0.7); border:1px solid var(--border); border-radius:16px; padding:18px; }
+.label-row { display:flex; justify-content:space-between; align-items:center; }
+.warning-tag { color:var(--warning-500); }
+.priority-pill { display:inline-flex; padding:6px 8px; border-radius:999px; font-size:0.7rem; font-weight:800; }
+.priority-pill.high { background: rgba(239,68,68,0.08); color: var(--danger-500); }
+.priority-pill.medium { background: rgba(255,176,32,0.12); color: #a96500; }
+.priority-pill.low { background: rgba(37,99,235,0.08); color: var(--blue-600); }
+.feedback-list { display:grid; gap:12px; }
+.feedback-item { display:grid; gap:8px; }
+.feedback-item p { margin:0; color:var(--muted); line-height:1.7; }
+.career-promote { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.career-title { font-size:2rem; font-weight: 800; letter-spacing:-0.04em; }
+.match-line { color: var(--muted); font-weight:600; }
+.roadmap-list { display:grid; gap:16px; }
+.roadmap-item { display:grid; grid-template-columns: 90px 1fr 160px; gap:16px; align-items:center; border:1px solid var(--border); border-radius:16px; padding: 14px 16px; background: rgba(247,249,255,0.7); }
+.step-badge { font-size:0.72rem; font-weight:800; color: var(--blue-600); }
+.roadmap-copy h4 { margin:0 0 4px; }
+.roadmap-copy p { margin:0; color: var(--muted); }
+.roadmap-meta { display:flex; flex-direction:column; gap:6px; color: var(--muted); font-size:0.8rem; }
+.download-panel { margin-top:20px; }
+.empty-state-card { background: white; border:1px solid var(--border); border-radius:24px; padding:56px 30px; text-align:center; }
+.empty-state-card h1 { margin:0 0 20px; }
+@media (max-width: 1024px) {
+  .report-grid, .missing-grid, .course-grid, .jobs-grid { grid-template-columns:1fr; }
+  .roadmap-item { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+}
+@media (max-width: 720px) {
+  .main-panel { padding:20px 18px 120px; }
+  .score-showcase { flex-direction:column; align-items:flex-start; }
+  .career-promote { flex-direction:column; align-items:flex-start; }
+}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Recommendations | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item active" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Recommended Roles</span>
+        <h1>Recommended Job Roles</h1>
+      </div>
+    </div>
+
+    <section class="jobs-grid-large">
+      {% for job in analysis.jobs %}
+      <article class="job-card large">
+        <div class="job-header">
+          <h3>{{ job.title }}</h3>
+          <span class="status-badge success">{{ job.match }}% Match</span>
+        </div>
+        <div class="job-meta">
+          <span>Experience level: {{ job.experience }}</span>
+        </div>
+        <ul>
+          {% for skill in job.skills %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+        <p>Missing skills: {{ job.missing|join(', ') }}</p>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

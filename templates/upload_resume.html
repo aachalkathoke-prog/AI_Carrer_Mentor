@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Analyze Your Resume | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell dashboard-layout">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item active" href="{{ url_for('upload_resume') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel upload-page">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Resume Analysis</span>
+        <h1>Analyze Your Resume</h1>
+        <p>Upload your resume and get AI-powered career insights.</p>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="upload-card">
+      <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <label class="drop-zone" for="resume-upload">
+          <div class="drop-icon">📄</div>
+          <p>Drag & drop your resume here</p>
+          <span>or</span>
+          <strong>CHOOSE FILE</strong>
+          <input id="resume-upload" type="file" name="resume" accept=".pdf,.docx" />
+        </label>
+
+        <div class="upload-meta">
+          <p>Supported formats: PDF, DOCX</p>
+          <p>Maximum file size: 10 MB</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">ANALYZE RESUME</button>
+      </form>
+
+      <div class="analysis-progress">
+        <p class="processing">Analyzing your resume...</p>
+        <ul>
+          <li>✓ Extracting information</li>
+          <li>✓ Detecting skills</li>
+          <li>✓ Calculating ATS score</li>
+          <li>✓ Finding skill gaps</li>
+          <li>✓ Predicting career</li>
+          <li>✓ Creating learning roadmap</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('upload_resume') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

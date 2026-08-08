@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar desktop-sidebar">
+    <div class="brand-wrap sidebar-brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">AI Career Mentor</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav-item" href="{{ url_for('resume_analysis') }}">Resume Analysis</a>
+      <a class="nav-item" href="{{ url_for('career_guidance') }}">Career Guidance</a>
+      <a class="nav-item" href="{{ url_for('roadmap_page') }}">Learning Roadmap</a>
+      <a class="nav-item" href="{{ url_for('courses_page') }}">Courses</a>
+      <a class="nav-item" href="{{ url_for('jobs_page') }}">Job Recommendations</a>
+      <a class="nav-item" href="{{ url_for('reports_page') }}">Reports</a>
+      <a class="nav-item active" href="{{ url_for('profile') }}">Profile</a>
+      <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Profile</span>
+        <h1>Career Profile</h1>
+      </div>
+    </div>
+
+    <section class="panel-card profile-card">
+      <div class="profile-top">
+        <div class="avatar-lg">AS</div>
+        <div>
+          <h2>{{ user.full_name }}</h2>
+          <p>{{ user.email }}</p>
+        </div>
+      </div>
+      <div class="profile-fields">
+        <div><span>Education</span><strong>{{ user.education }}</strong></div>
+        <div><span>Experience Level</span><strong>{{ user.experience_level }}</strong></div>
+        <div><span>Career Goal</span><strong>Become a Data Scientist</strong></div>
+      </div>
+      <div class="profile-metrics">
+        <div><span>Resume status</span><strong>{% if analysis %}Uploaded{% else %}Not uploaded{% endif %}</strong></div>
+        <div><span>ATS score</span><strong>{% if analysis %}{{ analysis.ats_score }}%{% else %}--{% endif %}</strong></div>
+        <div><span>Roadmap progress</span><strong>64%</strong></div>
+        <div><span>Skills learned</span><strong>8</strong></div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-secondary">Edit Profile</button>
+        <button class="btn btn-secondary">Change Password</button>
+        <a class="btn btn-primary" href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <a href="{{ url_for('dashboard') }}">Home</a>
+  <a href="{{ url_for('resume_analysis') }}">Resume</a>
+  <a href="{{ url_for('roadmap_page') }}">Roadmap</a>
+  <a href="{{ url_for('jobs_page') }}">Jobs</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+</nav>
+{% endblock %}

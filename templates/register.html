@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | AI Career Mentor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
+{% endblock %}
+
+{% block body %}
+<div class="register-shell">
+  <div class="register-card">
+    <div class="auth-header center">
+      <span class="eyebrow">Career profile</span>
+      <h2>Create Your Career Profile</h2>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="auth-form">
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="full_name">Full Name</label>
+          <input id="full_name" name="full_name" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Create password" required />
+        </div>
+        <div class="field-group">
+          <label for="confirm_password">Confirm Password</label>
+          <input id="confirm_password" name="confirm_password" type="password" placeholder="Confirm password" required />
+        </div>
+      </div>
+
+      <div class="strength-bar-wrap">
+        <div class="strength-labels">
+          <span>Password strength</span>
+          <span class="strength-text">Strong</span>
+        </div>
+        <div class="strength-bar"><span class="strength-fill" style="width:80%"></span></div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="education">Education</label>
+          <input id="education" name="education" type="text" placeholder="Bachelor's Degree" />
+        </div>
+        <div class="field-group">
+          <label for="experience_level">Experience Level</label>
+          <select id="experience_level" name="experience_level">
+            <option>Student</option>
+            <option>Fresher</option>
+            <option>Experienced Professional</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="career_interest">Career Interest</label>
+        <input id="career_interest" name="career_interest" type="text" placeholder="e.g. Data Scientist" />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">CREATE ACCOUNT</button>
+    </form>
+
+    <p class="switch-text">
+      Already have an account?
+      <a href="{{ url_for('login') }}">Login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

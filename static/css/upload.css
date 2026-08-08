@@ -1,0 +1,148 @@
+/* Upload Page Styling */
+@import url('dashboard.css');
+
+.upload-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.upload-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+  margin-top: 24px;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drop-zone {
+  border: 2px dashed rgba(37, 99, 235, 0.3);
+  border-radius: 20px;
+  background: rgba(247, 249, 255, 0.7);
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.drop-zone:hover {
+  border-color: var(--blue-600);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.drop-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.drop-zone p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin: 0 0 6px 0;
+}
+
+.drop-zone span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.drop-zone strong {
+  color: var(--blue-600);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.drop-zone input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0 4px;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 14px;
+}
+
+.analysis-progress {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border);
+}
+
+.analysis-progress .processing {
+  font-weight: 700;
+  color: var(--blue-600);
+  margin-bottom: 12px;
+}
+
+.analysis-progress ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.analysis-progress li {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.flash-message {
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.flash-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.flash-message.success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+@media (max-width: 640px) {
+  .upload-card {
+    padding: 20px;
+  }
+  .analysis-progress ul {
+    grid-template-columns: 1fr;
+  }
+}
