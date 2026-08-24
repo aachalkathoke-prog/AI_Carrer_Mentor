@@ -8,9 +8,15 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
+import os
+
 def generate_pdf_report(analysis: dict) -> str:
-    output_path = Path("static/uploads") / "career_report.pdf"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if os.getenv("VERCEL"):
+        output_dir = Path("/tmp/uploads")
+    else:
+        output_dir = Path("static/uploads")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "career_report.pdf"
     doc = SimpleDocTemplate(str(output_path), pagesize=letter)
     styles = getSampleStyleSheet()
     

@@ -25,19 +25,32 @@ from utils.resume_parser import parse_resume
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
-UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+
+if IS_VERCEL:
+    UPLOAD_FOLDER = Path("/tmp/uploads")
+    DB_PATH = "/tmp/career_mentor.db"
+    app = Flask(__name__)
+    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
+else:
+    UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
+    app = Flask(__name__)
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///career_mentor.db")
+
 ALLOWED_EXTENSIONS = {"pdf", "docx"}
 
-app = Flask(__name__)
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "ai-career-mentor-demo-secret")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///career_mentor.db"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "ai-career-mentor-demo-secret-key-2026")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["UPLOAD_FOLDER"] = str(UPLOAD_FOLDER)
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16MB file upload limit for DDoS protection
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16MB file upload limit
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+try:
+    UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
+
 db.init_app(app)
 
 oauth = OAuth(app)
@@ -50,8 +63,8 @@ google = oauth.register(
 )
 
 with app.app_context():
-    db.create_all()
     try:
+        db.create_all()
         from sqlalchemy import inspect
         inspector = inspect(db.engine)
         if "users" in inspector.get_table_names():
@@ -62,8 +75,8 @@ with app.app_context():
                 if "profile_pic" not in columns:
                     conn.execute(db.text("ALTER TABLE users ADD COLUMN profile_pic VARCHAR(500)"))
                 conn.commit()
-    except Exception:
-        pass
+    except Exception as e:
+        app.logger.warning(f"Database initialization notice: {e}")
 
 
 import secrets
