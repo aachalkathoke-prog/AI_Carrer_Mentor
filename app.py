@@ -27,14 +27,16 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 IS_VERCEL = bool(os.getenv("VERCEL"))
 
+app = Flask(__name__)
+application = app
+handler = app
+
 if IS_VERCEL:
     UPLOAD_FOLDER = Path("/tmp/uploads")
     DB_PATH = "/tmp/career_mentor.db"
-    app = Flask(__name__)
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
 else:
     UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
-    app = Flask(__name__)
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///career_mentor.db")
 
 ALLOWED_EXTENSIONS = {"pdf", "docx"}
